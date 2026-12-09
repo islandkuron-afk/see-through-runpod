@@ -1,0 +1,44 @@
+# Headless inference requirements for shitagaki-lab/see-through
+# Derived from upstream requirements.txt at commit fc4440db7c076518e313f378e28b1504e9886a95.
+# Assumes PyTorch 2.8.0+cu128 (torch, torchvision, torchaudio) is preinstalled
+# in pytorch/pytorch:2.8.0-cuda12.8-cudnn9-runtime (Plan B) or runpod/pytorch:1.0.2-cu1281-torch280-ubuntu2404.
+# Drops GUI (PyQt6), dev tools (ipykernel, pytest), and annotator/training-only pkgs.
+
+# --- Core scientific ---
+numpy==2.2.6
+opencv-python==4.13.0.92
+pillow==12.1.1
+pillow-jxl-plugin==1.3.7
+scikit-learn==1.7.2
+scipy==1.15.3
+scikit-image==0.25.2
+einops==0.8.2
+
+# --- HuggingFace stack (hf-xet replaces legacy hf_transfer in huggingface-hub >= 1.0) ---
+transformers==5.0.0
+diffusers==0.37.0
+huggingface-hub==1.7.2
+hf-xet>=1.4.2,<2.0.0
+tokenizers==0.22.2
+accelerate==1.13.0
+safetensors==0.7.0
+simple-parsing==0.1.8
+
+# --- ML utilities ---
+kornia==0.8.2
+omegaconf==2.3.0
+pycocotools==2.0.11
+
+# --- Data & IO ---
+natsort==8.4.0
+py7zr==1.1.0
+termcolor==3.3.0
+colorama==0.4.6
+pyyaml==6.0.3
+click==8.3.1
+psd-tools[composite]==1.14.2
+tqdm==4.67.3
+
+# --- Build helpers ---
+Cython==3.2.4
+wheel==0.45.1
